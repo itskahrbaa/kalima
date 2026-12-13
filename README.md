@@ -1,20 +1,17 @@
-# Kalima (كلمة) — Learn English on YouTube
-
-A Chrome extension (Manifest V3) for Arabic speakers learning English from YouTube videos:
-English subtitles with clickable words, Arabic translation (Google Translate — free, or the official Cloud API with your key), a private
-vocabulary collection stored on your own computer, and spaced-repetition review.
-
 <div dir="rtl">
 
-## التثبيت (بالعربية)
+# كلمة (Kalima) — تعلّم الإنجليزية من YouTube
 
-**كلمة** إضافة مجانية ومفتوحة المصدر لمتصفح Chrome تساعدك على تعلّم الإنجليزية من فيديوهات YouTube:
-ترجمة إنجليزية في الأعلى وعربية تحتها، اضغط على أي كلمة لترى معناها واحفظها، ثم راجع كلماتك يوميًا.
-الواجهة كلها بالعربية. لا حساب، ولا مفتاح، ولا اشتراك.
+**[English version](README.en.md)**
 
-**يعمل على:** الكمبيوتر فقط — Chrome أو Brave أو Edge أو أي متصفح مبني على Chromium. (لا يعمل على الجوال ولا على Firefox.)
+**كلمة** إضافة مجانية ومفتوحة المصدر لمتصفح Chrome، مصمّمة للناطقين بالعربية الذين يتعلّمون الإنجليزية من فيديوهات YouTube:
+ترجمة إنجليزية في الأعلى وعربية تحتها، اضغط على أي كلمة لترى معناها واحفظها في مفرداتك، ثم راجع كلماتك يوميًا.
+الواجهة كلها بالعربية. لا حساب، ولا مفتاح، ولا اشتراك، وكلماتك تبقى على جهازك.
 
-### خطوات التثبيت
+**يعمل على:** الكمبيوتر فقط — Chrome أو Brave أو Edge أو أي متصفح مبني على Chromium (الإصدار 116 أو أحدث).
+لا يعمل على الجوال ولا على Firefox.
+
+## التثبيت
 
 1. افتح صفحة **[Releases](../../releases/latest)** وحمّل الملف `kalima-v0.1.0.zip`.
 2. فكّ ضغط الملف (زر الفأرة الأيمن ← «استخراج الكل»). سيظهر مجلد اسمه `kalima`.
@@ -24,7 +21,7 @@ vocabulary collection stored on your own computer, and spaced-repetition review.
 5. اضغط **تحميل إضافة غير مضغوطة (Load unpacked)** واختر مجلد `kalima`.
 6. (اختياري) اضغط أيقونة قطعة البازل 🧩 بجانب شريط العنوان ثم الدبوس 📌 بجانب «كلمة» لتبقى الأيقونة ظاهرة.
 
-### الاستخدام
+## الاستخدام السريع
 
 1. افتح أي فيديو على YouTube فيه ترجمة إنجليزية: تظهر الترجمة الإنجليزية وتحتها العربية.
 2. اضغط على أي كلمة إنجليزية لترى معناها بالعربية وتعريفها ونطقها. الفيديو لا يتوقف.
@@ -32,7 +29,7 @@ vocabulary collection stored on your own computer, and spaced-repetition review.
    و«🗑 إزالة» تحذف الكلمة من مفرداتك.
 4. من أيقونة الإضافة افتح **مفرداتي** لترى كلماتك، و**المراجعة** لمراجعتها يوميًا.
 
-### أسئلة شائعة
+## أسئلة شائعة
 
 - **هل بياناتي آمنة؟** كلماتك محفوظة على جهازك فقط، لا تُرفع إلى أي خادم. الإضافة لا تجمع سجل التصفّح.
   النص الوحيد الذي يخرج من جهازك هو سطر الترجمة الإنجليزية الذي يُرسل إلى Google Translate لترجمته.
@@ -44,188 +41,122 @@ vocabulary collection stored on your own computer, and spaced-repetition review.
 - **أعمل نسخة احتياطية؟** نعم، من حين لآخر: صفحة «مفرداتي» ← زر «نسخة احتياطية». حذف الإضافة يحذف كلماتك.
 - **الرخصة:** مفتوحة المصدر بالكامل تحت رخصة [MIT](LICENSE) — يمكنك استخدامها وتعديلها ومشاركتها بحرية.
 
-</div>
+## المميزات بالتفصيل
 
----
+### الترجمة على الفيديو
+- تعمل على أي فيديو في `youtube.com/watch` فيه ترجمة إنجليزية (مرفوعة من صاحب القناة أو تلقائية). لا تحتاج تشغيل زر CC.
+- تختار كلمة أفضل ترجمة إنجليزية متاحة (المرفوعة أفضل من التلقائية)، وتعيد تجميع الترجمة التلقائية في جمل مقروءة.
+- السطر العربي يُترجَم قبل أن تحتاجه بقليل، ويُحفَظ في ذاكرة محلية فلا يُرسَل السطر نفسه مرتين، حتى بعد إعادة تحميل الصفحة.
+- تُخفى ترجمة YouTube الأصلية حتى لا يظهر النص مرتين (يمكن إيقاف ذلك).
+- من أيقونة الإضافة: تشغيل/إيقاف كل شيء، إظهار/إخفاء كل سطر، الحجم واللون لكل سطر، شفافية الخلفية، والارتفاع.
+  التغييرات تظهر فورًا، والأحجام تتناسب مع حجم المشغّل وملء الشاشة.
 
-## English
+### بطاقة الكلمة
+- مرّر الفأرة على كلمة إنجليزية لمعاينتها، واضغط عليها لتثبيت البطاقة. **الضغط لا يوقف الفيديو ولا يشغّله.**
+- تعرض البطاقة: الترجمة العربية، أول تعريف إنجليزي ونوع الكلمة (مع اسمه بالعربية)، وزر 🔊 للنطق.
+- الأزرار: «★ احفظ للتعلّم» (أو زر **S**)، «✓ أعرفها»، «⊘ لا أريد تعلّمها»، «التفاصيل والقاموس ←»،
+  و«🗑 إزالة» للكلمات المحفوظة (مع زر «تراجع»). زر **Esc** يغلق البطاقة.
+- الاختصارات تعمل بلوحة المفاتيح العربية أيضًا (زر S هو نفسه زر «س»).
+- كل كلمة محفوظة تحتفظ بالجملة التي وجدتها فيها، وترجمتها، وعنوان الفيديو، واللحظة بالثانية (حتى 10 جمل لكل كلمة).
+  حفظ كلمة محفوظة مسبقًا يحدّثها ولا يكرّرها.
 
-Kalima is free and open source ([MIT license](LICENSE)). The interface is Arabic by default; switch to English under
-*لغة الواجهة* (Interface language) in the popup or settings.
+### ألوان الكلمات المحفوظة
+- في الترجمة الإنجليزية تظهر كل كلمة بلون حالتها: **للتعلّم** برتقالي مع خط تحتها، **أعرفها** أخضر مزرق، **متجاهَلة** رمادي.
+- يمكنك تغيير الألوان أو إيقافها من أيقونة الإضافة ← «الكلمات المحفوظة».
+- كل مرة تظهر فيها كلمة محفوظة في فيديو تشاهده، يزيد عدّاد «التكرار» لها في صفحة «مفرداتي».
 
-**Install a release (no tools needed):** download `kalima-v<version>.zip` from
-[Releases](../../releases/latest), unzip it, open `chrome://extensions`, turn on **Developer mode**, click
-**Load unpacked** and pick the `kalima` folder. Translation works immediately through free Google Translate;
-an official Google Cloud key is optional ([docs/GOOGLE_CLOUD_SETUP.md](docs/GOOGLE_CLOUD_SETUP.md)).
+### صفحة «مفرداتي»
+- مجموع الكلمات لكل حالة (اضغط على الرقم للتصفية)، بحث في الكلمات والعربية والجمل وعناوين الفيديوهات، تصفية حسب الفيديو،
+  وترتيب حسب الأحدث أو الأقدم أو الأكثر ظهورًا أو الأبجدي أو موعد المراجعة، مجمّعة حسب يوم الإضافة.
+- كل صف: الكلمة مع 🔊، العربية، الجملة مع رابط يفتح الفيديو في نفس اللحظة، الحالة (تغييرها مباشرة)، مرات الظهور، وقت الإضافة.
+- حدّد عدة صفوف لتغيير حالتها أو حذفها معًا (يسألك قبل الحذف).
+- اضغط على صف لفتح **لوحة القاموس**: النطق الصوتي والمسجّل (إن وُجد)، العربية (قابلة للتعديل)، أنواع الكلمة مع التعريفات
+  والأمثلة، كلمات مشابهة، كل الجمل التي قابلتها فيها، وبيانات المراجعة.
+- **نسخة احتياطية** تنزّل كل شيء في ملف JSON (الكلمات، تقدّم المراجعة، سجل الإجابات)، و**استيراد** يستعيده أو يدمجه
+  دون فقدان أي شيء، و**تصدير CSV** يعطي جدولًا يفتح في Excel مع العربية بشكل صحيح.
 
-**Make a release:** `npm install`, then `npm run package` builds the extension and writes
-`release/kalima-v<version>.zip` (the version comes from `package.json`). Attach that zip to a GitHub Release.
+### المراجعة
+- من أيقونة الإضافة ← «المراجعة (N)»، حيث N عدد الكلمات المستحقة اليوم.
+- ترى الكلمة الإنجليزية (تُنطَق تلقائيًا، ويمكن إيقاف ذلك) والجملة التي قابلتها فيها، تحاول تذكّر المعنى،
+  ثم «اكشف العربية» (زر المسافة)، وتجيب «✗ نسيتها» (1) أو «✓ تذكّرتها» (2). الأسهم تشير إلى الزر الموجود في جهتها.
+- الجدولة بطريقة SM-2: الكلمة التي تتذكّرها تعود بعد يوم، ثم 6 أيام، ثم بفترات تكبر تدريجيًا.
+  الكلمة التي تنساها تعود في نفس الجلسة وغدًا، وتظهر أكثر بعد ذلك.
+- تأتي أولًا الكلمات المستحقة التي نسيتها كثيرًا، ثم الأكثر ظهورًا في الفيديوهات، ثم الكلمات الجديدة حتى حدّ يومي
+  (20 افتراضيًا، قابل للتعديل). تُراجَع كلمات «للتعلّم» فقط.
 
-## Install (development build)
+### الإحصاءات
+إجابات اليوم ونسبة التذكّر، أيام المواظبة المتتالية، الكلمات المستحقة اليوم وغدًا، الكلمات المحفوظة اليوم، الكلمات المتقَنة
+(فترة مراجعتها 21 يومًا أو أكثر)، ورسم بياني لآخر 14 يومًا (يمكن عرضه كجدول).
 
-Requirements: Google Chrome 116+ (or any Chromium browser), Node.js 20+.
+### لغة الواجهة
+الواجهة بالعربية افتراضيًا ومن اليمين إلى اليسار. يمكن التبديل إلى الإنجليزية من «لغة الواجهة» في أيقونة الإضافة أو الإعدادات.
+محتوى التعلّم يبقى بالإنجليزية عمدًا: الترجمة الإنجليزية، الكلمات المحفوظة، والتعريفات.
+
+## الخصوصية
+
+- لا حساب، لا تسجيل، لا إحصاءات استخدام، ولا جمع لسجل التصفّح.
+- الإعدادات والترجمات المحفوظة ومفتاحك (إن أضفت واحدًا) و**مفرداتك** موجودة في متصفحك فقط. مفرداتك لا تُرفَع أبدًا؛
+  النسخ الاحتياطية ملفات تنزّلها أنت.
+- الاتصالات الوحيدة التي تقوم بها الإضافة:
+  - YouTube: ملف الترجمة الإنجليزية للفيديو الذي تشاهده.
+  - Google Translate: أسطر الترجمة (أثناء تشغيل السطر العربي) أو الكلمة الواحدة التي تفتح بطاقتها — عبر
+    `translate.googleapis.com` (الوضع المجاني، بدون مفتاح أو ملفات تعريف ارتباط) أو `translation.googleapis.com`
+    (الخدمة الرسمية بمفتاحك)، حسب اختيارك.
+  - `api.dictionaryapi.dev`: الكلمة الإنجليزية الواحدة التي تفتح بطاقتها أو لوحة قاموسها، لجلب التعريف (بدون مفتاح أو معرّفات).
+  - لا شيء غير ذلك. القائمة الكاملة في [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#network-requests) (بالإنجليزية).
+
+## صفحات YouTube المدعومة
+
+| الصفحة | كلمة |
+|---|---|
+| `youtube.com/watch?v=…` (مع قوائم التشغيل، وضع المسرح، ملء الشاشة، والانتقال التلقائي للفيديو التالي) | ✔ |
+| **إعادة** بث مباشر انتهى (`youtube.com/live/…`) | ✔ |
+| بث مباشر **يعمل الآن** أو عرض أول لم يبدأ | ✘ — يظهر السبب على المشغّل؛ YouTube لا ينشر ملف الترجمة الكامل إلا بعد انتهاء البث |
+| **Shorts** | ✘ داخل مشغّل Shorts — أيقونة الإضافة تعرض زر «افتحه كفيديو عادي» حيث تعمل |
+| فيديو بدون ترجمة إنجليزية | ✘ — يظهر «لا توجد ترجمة إنجليزية»؛ كلمة لا تحوّل الكلام إلى نص |
+| الإعلانات | تُخفى الترجمة أثناء الإعلان |
+| المشغّل المصغّر | تتوقف الترجمة وتعود عند الرجوع للفيديو |
+| YouTube داخل مواقع أخرى، `m.youtube.com`، YouTube Music | ✘ — خارج صلاحيات الإضافة |
+
+## للمطوّرين
+
+تحتاج Node.js 20 أو أحدث:
 
 ```powershell
 npm install
 npm run build
 ```
 
-1. Open `chrome://extensions` and turn on **Developer mode** (top right).
-2. Click **Load unpacked** and choose the `dist` folder.
-3. Kalima's settings page opens on first install. The Arabic line works right away with **free Google
-   Translate** (no key). Optionally switch to the official Google Cloud Translation API with your own key
-   for a reliable, contracted service ([docs/GOOGLE_CLOUD_SETUP.md](docs/GOOGLE_CLOUD_SETUP.md)).
-4. Pin Kalima from the puzzle-piece menu, open a YouTube video, and click the Kalima icon for subtitle settings.
+ثم حمّل مجلد `dist` من `chrome://extensions` ← «تحميل إضافة غير مضغوطة». بعد أي تعديل: `npm run build` ثم ↻ على بطاقة الإضافة.
 
-After pulling new code: `npm run build`, then press the reload button on Kalima's card in `chrome://extensions`.
-YouTube tabs that were already open need a reload (the popup offers a button for that).
-
-### Your data survives updates
-The manifest contains a fixed public `key`, so the extension ID is always
-`nfedjngmdjdfgidipjgnfbhojffiianl`, no matter where the folder lives. Chrome keys stored data by extension ID, so
-rebuilding, reloading, moving the folder or updating the code keeps your settings, cached translations and
-vocabulary (the automated test checks this by restarting the browser and installing a newer version). Only
-**Remove** in `chrome://extensions` deletes the data — make a backup first (**Back up** in the vocabulary page).
-
-## Using it
-
-- Open any `youtube.com/watch` video that has English captions (uploaded or auto-generated).
-  Kalima picks the best English track (uploaded beats auto-generated) and shows it over the video.
-- YouTube's own caption box is hidden while Kalima is showing subtitles (switch this off in the popup).
-  You don't need to turn on YouTube's CC button.
-- **Word card.** Rest the mouse on an English word for a moment to preview it; click it to keep the card open.
-  The card shows the word's Arabic translation (Google Cloud Translation), its first English definition and
-  part of speech, a 🔊 pronunciation button, and **★ Save to learn**, **✓ Known**, **⊘ Don't learn** and
-  **Details & dictionary →**. Clicking never pauses or plays the video.
-  - Keyboard while a card is open: **S** saves the word as *To Learn*, **Esc** closes the card. (Kalima doesn't
-    use **K**: that is YouTube's play/pause key.)
-  - Saving a word that is already saved updates it (status, and the new sentence is added to its contexts) —
-    there are never duplicates. The card shows the current status of saved words.
-  - Each saved word keeps the sentence you met it in, its Arabic translation, the video title and the exact
-    second in the video (up to 10 contexts per word).
-  - Words you are learning are underlined in the subtitles. Every time a saved word appears in a subtitle you
-    watch, its *seen* counter goes up (frequency).
-- **Vocabulary page** (popup → **My vocabulary**, or *Details* in a word card):
-  - Totals for To Learn / Known / Don't Learn (click one to filter), search across words, Arabic, sentences and
-    video titles, filter by video, sort by newest, oldest, most frequent or A→Z, grouped by the day you added them.
-  - Each row: word with 🔊, Arabic, the context sentence with the word highlighted and a link that opens the video
-    at that moment, status (change it right there), times seen, time added.
-  - Tick rows to change status or delete in bulk (deleting asks first).
-  - Click a row for the **dictionary panel**: word, phonetics, 🔊 device voice and ▶ recorded pronunciation
-    (when the dictionary has one), Arabic (editable), status, parts of speech with definitions and examples,
-    similar words, and every sentence you met it in (English + Arabic, linked to the video).
-  - **Back up** downloads everything as a JSON file — words, review progress and review history; **Import**
-    restores or merges one (words you already have are merged, nothing is lost; older backups still import);
-    **Export CSV** gives a spreadsheet of the words shown (opens correctly in Excel with Arabic).
-  - Sort by **Due for review** to see what comes up next; the *Review* column says `new`, `today`, `tomorrow`,
-    `in 6 days` or `overdue 2 d`.
-- **Review** (popup → **Review (N)**, or the Review tab; N = words waiting today):
-  - Each card shows the English word (pronounced aloud, can be switched off) and the sentence you met it in,
-    linked to the video moment. Try to recall the meaning, then **Show Arabic** (<kbd>Space</kbd>) reveals the
-    translation and the sentence's Arabic. Answer **✗ Forgot** (<kbd>1</kbd> / <kbd>←</kbd>) or
-    **✓ Remembered** (<kbd>2</kbd> / <kbd>→</kbd>). <kbd>Esc</kbd> ends the session.
-  - Scheduling is SM-2: a remembered word comes back after 1 day, then 6 days, then at intervals that grow by
-    the word's ease factor (×2.5 to start). A forgotten word comes back later in the same session and again
-    tomorrow, and its ease drops a little, so it is shown more often from then on.
-  - Order: due words you have forgotten most often first, then words you meet most often in videos, then the
-    longest overdue; then new words (most frequent first), up to **New words per day** (default 20, adjustable on
-    the Review tab).
-  - Only *To Learn* words are reviewed. "I know this well" and "Don't Learn" on a card take the word out of review.
-  - The word's dictionary panel shows its next review date, interval, ease, times forgotten and every answer.
-- **Statistics** tab: answers today and % remembered, day streak, words due today and tomorrow, words saved today,
-  well-learned words (interval ≥ 21 days), and a 14-day chart of remembered / forgotten answers (hover for the
-  numbers, or open it as a table).
-- **Arabic line** (below the English one, right-to-left): lines near the playhead are translated in batches
-  just before they are needed; seeking translates around the new position. Each distinct line is sent to
-  Google once and then served from the local cache, including after reloads and in other tabs.
-- Popup: master on/off switch, English and Arabic lines on/off, size and color for each line, background
-  opacity, position. Changes apply instantly. Font sizes scale with the player, so they stay proportional in
-  fullscreen. The popup also shows the Arabic status (lines translated, or the exact problem and a button to
-  fix it).
-- Settings page: API key (save & test, remove), characters sent to Google this month, cache size and
-  clearing, and the list of everything Kalima contacts.
-- Auto-generated captions arrive word by word; Kalima regroups them into readable phrases using
-  pauses and punctuation.
-
-## Development
-
-| Command | What it does |
+| الأمر | ماذا يفعل |
 |---|---|
-| `npm run build` | Production build into `dist/` |
-| `npm run watch` | Rebuild on change (then reload the extension) |
-| `npm run typecheck` | TypeScript strict check |
-| `npm test` | Unit tests (captions, sync, tokenizer, settings, translation client, cache, look-ahead, vocabulary store, DB migrations, backup/import, dictionary client, dashboard filters, SM-2 scheduling, review queue, review history, statistics) |
-| `npm run e2e` | Loads `dist/` into Playwright's Chromium and tests live YouTube videos (all phases, ~7 min) |
-| `npm run a11y` | Accessibility audit (axe-core, WCAG 2.1 A/AA) of the popup, settings, vocabulary, review and statistics pages |
-| `npm run check` | typecheck + tests + build |
-| `npm run package` | build + `release/kalima-v<version>.zip` for a GitHub Release |
+| `npm run build` | بناء الإضافة في `dist/` |
+| `npm run watch` | إعادة البناء عند كل تعديل |
+| `npm run typecheck` | فحص TypeScript |
+| `npm test` | اختبارات الوحدات (الترجمة، المزامنة، المفردات، المراجعة، الإحصاءات، اللغات، والأداء مع 10,000 كلمة) |
+| `npm run e2e` | اختبار حيّ على YouTube في Chromium عبر Playwright (يحتاج `npx playwright install chromium` مرة واحدة) |
+| `npm run a11y` | فحص إمكانية الوصول (axe-core، WCAG 2.1 A/AA) لكل الصفحات |
+| `npm run check` | الفحص + الاختبارات + البناء |
+| `npm run package` | البناء ثم إنشاء `release/kalima-v<الإصدار>.zip` لرفعه في GitHub Releases |
 
-The unit tests also include scale tests (10,000 words, 50,000 review answers, a 4-hour auto-captioned video — each
-with a time budget) and repository hygiene checks (every file valid UTF-8, no hard-coded Google API keys).
+- **بياناتك تبقى عند التحديث:** معرّف الإضافة ثابت (`nfedjngmdjdfgidipjgnfbhojffiianl`) بفضل المفتاح العام في
+  `manifest.json`، فإعادة البناء أو نقل المجلد أو التحديث تحتفظ بالكلمات والإعدادات. فقط «إزالة» الإضافة تحذفها.
+- **نشر إصدار جديد:** غيّر `version` في `package.json`، ثم `npm run package`، وارفع الملف الناتج في إصدار جديد على GitHub.
+- كل نصوص الواجهة في `src/shared/i18n.ts`، واختبار يتأكد أن العربية والإنجليزية فيهما النصوص نفسها.
+- شرح البنية الداخلية في [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)، وقائمة الاختبار اليدوي في
+  [docs/MANUAL_TEST.md](docs/MANUAL_TEST.md)، وإعداد مفتاح Google Cloud في [docs/GOOGLE_CLOUD_SETUP.md](docs/GOOGLE_CLOUD_SETUP.md)
+  (الملفات بالإنجليزية).
+- إن لم تظهر الترجمة في متصفحك: افتح أدوات المطوّر على صفحة YouTube واكتب `window.__kalimaDebug` في Console
+  لترى ما طلبته الإضافة وما أعاده YouTube.
 
-`npm run e2e` needs `npx playwright install chromium` once. Set `CHROMIUM_PATH` to use another Chromium build.
-Branded Google Chrome no longer accepts `--load-extension`, which is why the test uses Chromium.
+## المساهمة
 
-**Limits of the automated test.** YouTube detects automation-controlled browsers: it returns *empty* caption
-files even to its own player, and stops the video stream after about a minute. When that happens the test
-answers the caption request with synthetic captions (reported at the end of the run), so capture, parsing, sync,
-rendering, clicks, navigation and settings are still tested live on YouTube. Google Cloud Translation and the
-dictionary are also answered by the test itself (no real key is ever used in tests); it checks the request
-Kalima sends, the key handling, caching, error display and the Arabic line's sync and direction, then saving
-words from the card and the S key, the dashboard, the dictionary panel, backup/delete/restore, that the
-vocabulary survives a browser restart and an extension update, and a complete review session (order, keyboard,
-re-showing forgotten words, scheduling, history, statistics, popup count) — but the final link, YouTube
-serving real captions, can only be confirmed in a normal Chrome window. If subtitles don't appear there, open
-DevTools on the YouTube tab and run `window.__kalimaDebug` in the console: it lists what Kalima asked for and
-what YouTube returned.
+المساهمات مرحَّب بها: افتح [Issue](../../issues) لأي مشكلة أو اقتراح، أو أرسل Pull Request.
+قبل الإرسال شغّل `npm run check`.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it works and why.
+## الرخصة
 
-## Privacy
+مفتوحة المصدر تحت رخصة [MIT](LICENSE) — يمكنك استخدامها وتعديلها ومشاركتها بحرية.
 
-- No account, no registration, no analytics, no browsing history.
-- Settings, cached translations, your API key and your **vocabulary** live only in this Chrome profile (Kalima's
-  private database; the key is unreadable by web pages and content scripts). Vocabulary is never uploaded; backups
-  are files you download yourself.
-- Network requests: YouTube's caption endpoint for the video you watch; Google Translate with the subtitle
-  lines (while the Arabic line is on) or the single word of a word card you open — `translate.googleapis.com`
-  (free mode: no key, no cookies) or `translation.googleapis.com` (official API, your key), whichever you chose; and
-  `api.dictionaryapi.dev` with the single English word whose card or dictionary panel you open (no key, no
-  identifiers; results are cached). Nothing else. Full list in
-  [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#network-requests).
-
-## Roadmap
-
-| Phase | Scope | Status |
-|---|---|---|
-| 1 Foundation | MV3 setup, YouTube detection, English caption capture & display, sync, customization popup | **Done** |
-| 2 Dual subtitles | Google Cloud Translation (EN→AR) via the service worker, API-key setup page, translation cache, Arabic RTL line + its own styling | **Done** |
-| 3 Vocabulary | Word card (word translation, definition, pronunciation, save, Known / Don't Learn), S shortcut, IndexedDB vocabulary, saved-word highlighting & frequency, dashboard, dictionary panel, backup/import, CSV | **Done** |
-| 4 Learning | SM-2 review (English first → reveal Arabic → remembered / forgot), review history, due-date sorting, daily statistics | **Done** |
-| 5 Polish | Shorts / live / missing-caption handling, clear error messages, scale tests and a cheaper status lookup, accessibility audit and fixes, encoding & credential guards, manual test checklist | **Done** |
-
-## Interface language
-
-Kalima's own interface is **Arabic by default** (right-to-left): popup, settings, vocabulary, review, statistics,
-the word card and every message. English is available under *Interface language* in the popup or settings.
-Learning content stays English on purpose: subtitles, saved words and dictionary definitions (parts of speech
-also get an Arabic label). Shortcuts use physical keys, so **S** and **1 / 2** work with an Arabic keyboard layout;
-in review, ← / → point at the button on that side. All texts live in `src/shared/i18n.ts`; a unit test checks
-that Arabic and English offer exactly the same texts.
-
-## Which YouTube pages work
-
-| Page | Kalima |
-|---|---|
-| `youtube.com/watch?v=…` (incl. playlists, theater, fullscreen, autoplay to the next video) | ✔ |
-| `youtube.com/live/…` **replays** of past streams | ✔ (normal captions once the stream has ended) |
-| A broadcast that is **live right now**, or a premiere that hasn't started | ✘ — the player shows why. YouTube publishes the full subtitle file only after the stream ends |
-| **Shorts** (`youtube.com/shorts/…`) | ✘ in the Shorts player — the popup offers **Open as a normal video**, where it works |
-| Videos with no English captions (uploaded or auto-generated) | ✘ — shown as “No English subtitles”; Kalima has no speech recognition |
-| Ads | Subtitles are hidden while an ad plays |
-| Miniplayer (after leaving the watch page) | Subtitles stop; they come back when you return to the video |
-| YouTube embedded in other sites, `m.youtube.com`, YouTube Music, youtube-nocookie.com | ✘ — not part of this extension's permissions |
-
-## License
-
-[MIT](LICENSE) — free to use, change and share.
+</div>
