@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.e2e-shots/
+.e2e-profile/
+*.pem
+.env
+.env.*
+# Never commit API credentials. Kalima stores the Google Cloud key in chrome.storage.local only.
+release/

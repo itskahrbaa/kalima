@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "default_locale": "ar",
+  "short_name": "Kalima",
+  "version": "0.0.0",
+  "description": "__MSG_extDescription__",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6TErHIyM050DDN/eaYXJ++KzHkTBUX2TBA/kh6VaPqHNu7FCEWvSjczL+mbc6pdmofWfiQ3zAw2t5mcl9o2PLwxR7fCdLR2CmL8nuN379qhiHb/cJGEProxiNpcnCHfJZBMoSoP/v4M+27j06hydjGjbHyETKIRR6SVBu17meDohCknDohg7kstyQkIdVPURuZln5W8ovGnfn11PURlU+uUEBkHaLkGL2Xev+Y4CCRblDuOeOJnftsgd6xjJ8fZ6k8FwKkp1Q3o81PDAz1OaK/92Rv3o1iiDPveav+0WrZp2ORm5eQ9FXHHiA0pEsfKFHnHxF0IGkX8VpdnWU4K0wwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://translation.googleapis.com/*",
+    "https://translate.googleapis.com/*",
+    "https://api.dictionaryapi.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "main-world.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
