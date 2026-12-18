@@ -34,7 +34,7 @@
 - Firefox target uses MV3 `background.scripts` and `world: "MAIN"` content script (requires modern Firefox, min set to 128). Verify MAIN-world capture on Firefox when changing caption bridge/manifest.
 - Options-page-only privileged actions: `fromExtensionPage()` in `background/index.ts` intentionally blocks key management from content scripts; it accepts the real extension origin (`chrome-extension://` / `moz-extension://`) via `runtime.getURL`.
 - Use `src/shared/extension-api.ts` (`ext` + `extensionOrigin`) for extension APIs; do not add new raw `chrome.*` usage in `src/`.
-- `npm run package:*` builds the selected target and validates built manifest version == `package.json` version.
+- `npm run package:*` builds the selected target and validates built manifest version == `package.json` version. Firefox zip is AMO-ready (manifest at root + `data_collection_permissions`); Chrome zip keeps a top-level `kalima/` folder for Load Unpacked docs.
 - `tests/` cover pure/shared logic (translation batching/errors/cache, cue sync/translator, vocab/reviews, i18n parity, captions parsing, hygiene/perf). No real browser extension APIs in unit tests except minimal stubs.
 - `docs/ARCHITECTURE.md` and `docs/MANUAL_TEST.md` are the manual/reference sources; keep README/docs aligned when support/commands change.
 - `.gitignore` excludes `dist/`, `dist-firefox/`, `node_modules/`, `release/`, `.e2e-*` artifacts. No CI workflow files in repo.

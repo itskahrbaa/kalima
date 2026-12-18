@@ -37,6 +37,12 @@ async function copyStatic() {
       gecko: {
         id: 'kalima@kalima.local',
         strict_min_version: '128.0',
+        // AMO requires this for new submissions. Kalima sends selected subtitle/word text to
+        // translation/dictionary endpoints when those features are used; no account/identity data.
+        data_collection_permissions: {
+          required: ['websiteContent'],
+          optional: [],
+        },
       },
       // gecko_android not declared: desktop-only (matches current YouTube support).
     };

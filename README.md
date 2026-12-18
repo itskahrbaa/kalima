@@ -129,7 +129,7 @@ npm run build
 
 ثم حمّل مجلد `dist` من `chrome://extensions` ← «تحميل إضافة غير مضغوطة». بعد أي تعديل: `npm run build` ثم ↻ على بطاقة الإضافة.
 
-لتجربة Firefox: شغّل `npm run build:firefox` ثم افتح `about:debugging#/runtime/this-firefox` ← «Load Temporary Add-on» واختر `dist-firefox/manifest.json`.
+لتجربة Firefox: شغّل `npm run build:firefox` ثم افتح `about:debugging#/runtime/this-firefox` ← «Load Temporary Add-on» واختر `dist-firefox/manifest.json`. ملف `npm run package:firefox` الناتج جاهز لرفع AMO (`manifest.json` في جذر الـ zip).
 
 | الأمر | ماذا يفعل |
 |---|---|

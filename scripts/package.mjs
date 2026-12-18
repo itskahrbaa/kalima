@@ -16,6 +16,8 @@ const arg = (name, fallback = null) => {
 const target = arg('--target', 'chrome');
 const outDir = arg('--out', target === 'firefox' ? 'dist-firefox' : 'dist');
 const outName = arg('--name', target === 'firefox' ? `kalima-firefox-v` : `kalima-v`);
+// AMO requires manifest.json at the zip root. Chrome install docs use a containing "kalima/" folder.
+const rootPrefix = arg('--root', target === 'firefox' ? '' : 'kalima');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -24,16 +26,17 @@ execFileSync(process.execPath, [join(root, 'scripts', 'build.mjs'), `--target=${
 const dist = join(root, outDir);
 // The build writes package.json's version into the manifest; make sure the zip really carries it.
 const built = JSON.parse(readFileSync(join(dist, 'manifest.json'), 'utf8')).version;
-if (built !== version) { console.error(`dist/manifest.json has version ${built}, expected ${version}.`); process.exit(1); }
+if (built !== version) { console.error(`${outDir}/manifest.json has version ${built}, expected ${version}.`); process.exit(1); }
+const withPrefix = (p) => (rootPrefix ? `${rootPrefix}/${p}` : p);
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir).sort()) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p);
-    else files.push({ zipPath: `kalima/${relative(dist, p).split(sep).join('/')}`, data: readFileSync(p) });
+    else files.push({ zipPath: withPrefix(relative(dist, p).split(sep).join('/')), data: readFileSync(p) });
   }
 })(dist);
-files.push({ zipPath: 'kalima/LICENSE', data: readFileSync(join(root, 'LICENSE')) });
+files.push({ zipPath: withPrefix('LICENSE'), data: readFileSync(join(root, 'LICENSE')) });
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -79,6 +82,6 @@ const zip = Buffer.concat([...locals, cd, end]);
 writeFileSync(out, zip);
 console.log(`\nPacked ${files.length} files → ${relative(root, out)} (${(zip.length / 1024).toFixed(0)} KB)`);
 const hint = target === 'firefox'
-  ? 'Upload it to a GitHub Release. Firefox: about:debugging → This Firefox → Load Temporary Add-on → pick manifest.json inside the extracted "kalima" folder (or load the zip in dev tooling).'
+  ? 'AMO-ready zip (manifest at root). Upload to AMO, or load dist-firefox/manifest.json via about:debugging for temporary testing.'
   : 'Upload it to a GitHub Release. Users: unzip, then chrome://extensions → Developer mode → Load unpacked → the "kalima" folder.';
 console.log(hint);
