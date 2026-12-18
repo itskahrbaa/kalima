@@ -9,11 +9,19 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync } from 'node:zlib';
 
+const arg = (name, fallback = null) => {
+  const hit = process.argv.find((a) => a.startsWith(`${name}=`));
+  return hit ? hit.slice(name.length + 1) : fallback;
+};
+const target = arg('--target', 'chrome');
+const outDir = arg('--out', target === 'firefox' ? 'dist-firefox' : 'dist');
+const outName = arg('--name', target === 'firefox' ? `kalima-firefox-v` : `kalima-v`);
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-execFileSync(process.execPath, [join(root, 'scripts', 'build.mjs')], { stdio: 'inherit' });
+execFileSync(process.execPath, [join(root, 'scripts', 'build.mjs'), `--target=${target}`, `--out=${outDir}`], { stdio: 'inherit' });
 
-const dist = join(root, 'dist');
+const dist = join(root, outDir);
 // The build writes package.json's version into the manifest; make sure the zip really carries it.
 const built = JSON.parse(readFileSync(join(dist, 'manifest.json'), 'utf8')).version;
 if (built !== version) { console.error(`dist/manifest.json has version ${built}, expected ${version}.`); process.exit(1); }
@@ -66,8 +74,11 @@ end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeU
 end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
 
 mkdirSync(join(root, 'release'), { recursive: true });
-const out = join(root, 'release', `kalima-v${version}.zip`);
+const out = join(root, 'release', `${outName}${version}.zip`);
 const zip = Buffer.concat([...locals, cd, end]);
 writeFileSync(out, zip);
 console.log(`\nPacked ${files.length} files → ${relative(root, out)} (${(zip.length / 1024).toFixed(0)} KB)`);
-console.log('Upload it to a GitHub Release. Users: unzip, then chrome://extensions → Developer mode → Load unpacked → the "kalima" folder.');
+const hint = target === 'firefox'
+  ? 'Upload it to a GitHub Release. Firefox: about:debugging → This Firefox → Load Temporary Add-on → pick manifest.json inside the extracted "kalima" folder (or load the zip in dev tooling).'
+  : 'Upload it to a GitHub Release. Users: unzip, then chrome://extensions → Developer mode → Load unpacked → the "kalima" folder.';
+console.log(hint);
